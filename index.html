@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Wedding Invitation</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f6f3;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('https://images.unsplash.com/photo-1523438885200-e635ba2c371e') center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+    .hero p {font-size: 1.2rem;}
+    .countdown {display:flex; gap:15px; justify-content:center; margin-top:20px;}
+    .time-box {background:white; color:#333; padding:10px 15px; border-radius:8px; min-width:70px;}
+    h2 {font-size:2.2rem; margin-bottom:20px;}
+    .card {background:white; max-width:700px; margin:0 auto; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,.08);}    
+    .gallery img {width:100%; max-width:250px; margin:10px; border-radius:10px;}
+    .btn {
+      display:inline-block; margin-top:20px; padding:12px 25px;
+      background:#8b5e34; color:white; border-radius:30px; text-decoration:none;
+    }
+    footer {padding:30px; text-align:center; background:#eee;}
+  </style>
+</head>
+<body>
+
+<!-- HERO / COVER -->
+<section class="hero">
+  <h1>Abel & Hana</h1>
+  <p>Are Getting Married</p>
+  <p>📅 20 August 2026</p>
+
+  <div class="countdown">
+    <div class="time-box"><span id="days">0</span><br>Days</div>
+    <div class="time-box"><span id="hours">0</span><br>Hours</div>
+    <div class="time-box"><span id="minutes">0</span><br>Minutes</div>
+    <div class="time-box"><span id="seconds">0</span><br>Seconds</div>
+  </div>
+</section>
+
+<!-- INVITATION MESSAGE -->
+<section>
+  <div class="card">
+    <h2>With Great Joy</h2>
+    <p>
+      We invite you to celebrate the wedding ceremony of
+      <strong>Abel</strong> and <strong>Hana</strong> together with our family and friends.
+    </p>
+  </div>
+</section>
+
+<!-- WEDDING DETAILS -->
+<section>
+  <div class="card">
+    <h2>Wedding Details</h2>
+    <p><strong>Date:</strong> Thursday, 20 August 2026</p>
+    <p><strong>Time:</strong> 9:00 AM</p>
+    <p><strong>Venue:</strong> St. Gabriel Church, Addis Ababa</p>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section>
+  <div class="card">
+    <h2>Program</h2>
+    <p>🙏 Church Ceremony – 9:00 AM</p>
+    <p>📸 Photo Session – 12:00 PM</p>
+    <p>🍽 Reception – 1:30 PM</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <h2>Gallery</h2>
+  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552" />
+  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+</section>
+
+<!-- MAP -->
+<section>
+  <h2>Location</h2>
+  https://www.google.com/maps?q=Addis%20Ababa&output=embed
+</section>
+
+<!-- RSVP -->
+<section>
+  <div class="card">
+    <h2>RSVP</h2>
+    <p>Please confirm your attendance</p>
+    <a class="btn" href="https://wa.me/251900000000?text=I%20will%20attend%20your%20wedding">RSVP via WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <p>Thank you for being part of our special day ❤️</p>
+</footer>
+
+<script>
+  const weddingDate = new Date("Aug 20, 2026 09:00:00").getTime();
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+    document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('minutes').innerText = Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);
+  }, 1000);
+</script>
+
+</body>
+</html>
